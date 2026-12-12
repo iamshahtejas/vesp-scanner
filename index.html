@@ -189,7 +189,7 @@ $("mf").onsubmit=function(e){e.preventDefault();var c=$("code").value;if(infligh
 
 /* scans list: own scans, or everyone's for the admin */
 function loadScans(){call({action:"scans"}).then(function(d){
-  $("who").textContent=d.user||"";if(d.stats)$("cnt").textContent=d.stats.entered+" / "+d.stats.issued;
+  $("who").textContent=d.user||"";$("cnt").parentNode.classList.toggle("hide",!d.stats);if(d.stats)$("cnt").textContent=d.stats.entered+" / "+d.stats.issued;
   var L=$("scans"),S=$("sum");L.innerHTML="";S.innerHTML="";$("scanTitle").textContent=d.admin?"All scans":"My scans";
   if(d.admin)Object.keys(d.byVol).sort(function(a,b){return d.byVol[b]-d.byVol[a]}).forEach(function(k){S.appendChild(el("span",null,k.split("@")[0]+": "+d.byVol[k]+" in"))});
   else S.appendChild(el("span",null,"You let in "+d.mine));
