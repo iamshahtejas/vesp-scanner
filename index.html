@@ -275,7 +275,7 @@ function mob(x){var d=String(x||"").replace(/\D/g,"");if(d.length===12&&d.indexO
 function tok2(n){return String(n||"").replace(/[^A-Za-z\s]/g," ").trim().split(/\s+/).filter(Boolean).length}
 g("spotBtn").onclick=openSpot;g("spotX").onclick=closeSpot;
 g("spotF").onsubmit=function(e){e.preventDefault();if(busyS)return;
-  var useE=!!(pick&&pick.emailMask&&g("sp_emRec").checked),useP=!!(pick&&pick.phoneMask&&g("sp_phRec").checked);
+  var useE=!!(pick&&pick.he&&g("sp_emRec").checked),useP=!!(pick&&pick.hp&&g("sp_phRec").checked);   /* he / hp: the record has an email / mobile */
   var em=g("sp_email").value.trim().toLowerCase(),ph=mob(g("sp_phone").value);
   if(!useE&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(em)){alert("Enter a valid email: the QR pass is sent there.");g("sp_email").focus();return}
   if(!useP&&!ph){alert("Enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9).");g("sp_phone").focus();return}
